@@ -1,9 +1,6 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.20;
 
-/// @title FrontRunningPuzzle
-/// @notice Vulnerable to Front-running / MEV: submitting a plaintext secret solution
-/// allows an observer to copy it and submit with higher gas priority ahead of the victim.
 contract FrontRunningPuzzle {
     bytes32 public immutable solutionHash;
     bool public claimed;
