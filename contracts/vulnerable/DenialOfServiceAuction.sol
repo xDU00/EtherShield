@@ -1,9 +1,6 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.20;
 
-/// @title DenialOfServiceAuction
-/// @notice Vulnérable au Denial of Service : un remboursement synchrone bloqué
-/// par un destinataire qui rejette l'ETH empêche la mise à jour du meilleur enchérisseur.
 contract DenialOfServiceAuction {
     address public highestBidder;
     uint256 public highestBid;
