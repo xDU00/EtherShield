@@ -1,0 +1,23 @@
+
+Detector: reentrancy-events
+Reentrancy in EtherBankFixed.withdraw() (contracts/fixed/EtherBankFixed.sol#23-35):
+	External calls:
+	- (ok,None) = msg.sender.call{value: amount}() (contracts/fixed/EtherBankFixed.sol#31)
+	Event emitted after the call(s):
+	- Withdrawn(msg.sender,amount) (contracts/fixed/EtherBankFixed.sol#34)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#reentrancy-vulnerabilities-4
+
+Detector: solc-version
+Version constraint ^0.8.20 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)
+	- VerbatimInvalidDeduplication
+	- FullInlinerNonExpressionSplitArgumentEvaluationOrder
+	- MissingSideEffectsOnSelectorAccess.
+It is used by:
+	- ^0.8.20 (contracts/fixed/EtherBankFixed.sol#2)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#incorrect-versions-of-solidity
+
+Detector: low-level-calls
+Low level call in EtherBankFixed.withdraw() (contracts/fixed/EtherBankFixed.sol#23-35):
+	- (ok,None) = msg.sender.call{value: amount}() (contracts/fixed/EtherBankFixed.sol#31)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#low-level-calls
+contracts/fixed/EtherBankFixed.sol analyzed (1 contracts with 102 detectors), 3 result(s) found

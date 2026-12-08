@@ -1,0 +1,40 @@
+
+Detector: reentrancy-eth
+Reentrancy in SharedWallet.withdraw() (contracts/vulnerable/SharedWallet.sol#41-53):
+	External calls:
+	- (ok,None) = msg.sender.call{value: amount}() (contracts/vulnerable/SharedWallet.sol#46)
+	State variables written after the call(s):
+	- balances[msg.sender] = 0 (contracts/vulnerable/SharedWallet.sol#51)
+	SharedWallet.balances (contracts/vulnerable/SharedWallet.sol#16) can be used in cross function reentrancies:
+	- SharedWallet.balances (contracts/vulnerable/SharedWallet.sol#16)
+	- SharedWallet.deposit() (contracts/vulnerable/SharedWallet.sol#23-27)
+	- SharedWallet.transfer(address,uint256) (contracts/vulnerable/SharedWallet.sol#32-38)
+	- SharedWallet.withdraw() (contracts/vulnerable/SharedWallet.sol#41-53)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#reentrancy-vulnerabilities-1
+
+Detector: erc20-interface
+SharedWallet (contracts/vulnerable/SharedWallet.sol#15-59) has incorrect ERC20 function interface:SharedWallet.transfer(address,uint256) (contracts/vulnerable/SharedWallet.sol#32-38)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#incorrect-erc20-interface
+
+Detector: reentrancy-events
+Reentrancy in SharedWallet.withdraw() (contracts/vulnerable/SharedWallet.sol#41-53):
+	External calls:
+	- (ok,None) = msg.sender.call{value: amount}() (contracts/vulnerable/SharedWallet.sol#46)
+	Event emitted after the call(s):
+	- Withdrawn(msg.sender,amount) (contracts/vulnerable/SharedWallet.sol#52)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#reentrancy-vulnerabilities-4
+
+Detector: solc-version
+Version constraint ^0.8.20 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)
+	- VerbatimInvalidDeduplication
+	- FullInlinerNonExpressionSplitArgumentEvaluationOrder
+	- MissingSideEffectsOnSelectorAccess.
+It is used by:
+	- ^0.8.20 (contracts/vulnerable/SharedWallet.sol#2)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#incorrect-versions-of-solidity
+
+Detector: low-level-calls
+Low level call in SharedWallet.withdraw() (contracts/vulnerable/SharedWallet.sol#41-53):
+	- (ok,None) = msg.sender.call{value: amount}() (contracts/vulnerable/SharedWallet.sol#46)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#low-level-calls
+contracts/vulnerable/SharedWallet.sol analyzed (1 contracts with 102 detectors), 5 result(s) found
