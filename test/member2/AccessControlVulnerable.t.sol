@@ -2,7 +2,7 @@
 pragma solidity ^0.8.20;
 
 import "forge-std/Test.sol";
-import "../contracts/member2/AccessControlVulnerable.sol";
+import "../../contracts/member2/AccessControlVulnerable.sol";
 
 contract AccessControlVulnerableTest is Test {
     AccessControlVulnerable target;
