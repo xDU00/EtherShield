@@ -1,0 +1,24 @@
+
+Detector: erc20-interface
+SharedWalletFixed (contracts/fixed/SharedWalletFixed.sol#16-55) has incorrect ERC20 function interface:SharedWalletFixed.transfer(address,uint256) (contracts/fixed/SharedWalletFixed.sol#29-35)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#incorrect-erc20-interface
+
+Detector: dead-code
+ReentrancyGuard._reentrancyGuardEntered() (../node_modules/@openzeppelin/contracts/utils/ReentrancyGuard.sol#84-86) is never used and should be removed
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#dead-code
+
+Detector: solc-version
+Version constraint ^0.8.20 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)
+	- VerbatimInvalidDeduplication
+	- FullInlinerNonExpressionSplitArgumentEvaluationOrder
+	- MissingSideEffectsOnSelectorAccess.
+It is used by:
+	- ^0.8.20 (../node_modules/@openzeppelin/contracts/utils/ReentrancyGuard.sol#4)
+	- ^0.8.20 (contracts/fixed/SharedWalletFixed.sol#2)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#incorrect-versions-of-solidity
+
+Detector: low-level-calls
+Low level call in SharedWalletFixed.withdraw() (contracts/fixed/SharedWalletFixed.sol#37-50):
+	- (ok,None) = msg.sender.call{value: amount}() (contracts/fixed/SharedWalletFixed.sol#46)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#low-level-calls
+contracts/fixed/SharedWalletFixed.sol analyzed (2 contracts with 102 detectors), 4 result(s) found
